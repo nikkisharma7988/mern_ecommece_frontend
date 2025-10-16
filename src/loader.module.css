@@ -1,0 +1,175 @@
+:root {
+	--brand: #7c3aed;
+	--brand-2: #06b6d4;
+	--bg: rgba(124, 58, 237, 0.06);
+	--muted: #64748b;
+	--card: #ffffff;
+	--shadow: 0 12px 30px rgba(2, 6, 23, 0.06);
+}
+
+.wrap {
+	z-index: 9;
+	min-height: 90vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 28px;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.9),
+		rgba(250, 250, 255, 0.95)
+	);
+	padding: 18px 20px;
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(6px);
+	transform: translateZ(0);
+}
+
+/* spinner circle */
+.spinner {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(
+		135deg,
+		rgba(124, 58, 237, 0.1),
+		rgba(6, 182, 212, 0.06)
+	);
+	box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06),
+		inset 0 -6px 12px rgba(0, 0, 0, 0.02);
+}
+
+.spinner svg {
+	color: var(--brand);
+	font-size: 34px;
+	animation: spin 900ms linear infinite;
+	filter: drop-shadow(0 4px 8px rgba(124, 58, 237, 0.12));
+}
+
+/* supportive text */
+.text {
+	margin: 0;
+	font-weight: 600;
+	color: var(--muted);
+	font-size: 0.98rem;
+}
+
+/* subtle pulse behind spinner (adds depth) */
+.card::before {
+	content: "";
+	position: absolute;
+	width: 140px;
+	height: 140px;
+	border-radius: 50%;
+	background: radial-gradient(
+			circle at 30% 30%,
+			rgba(124, 58, 237, 0.06),
+			transparent 30%
+		),
+		radial-gradient(circle at 70% 70%, rgba(6, 182, 212, 0.04), transparent 35%);
+	z-index: -1;
+	transform: translateY(-6px);
+	filter: blur(12px);
+	opacity: 0.9;
+}
+
+/* animation */
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Responsive adjustments */
+@media (max-width: 740px) {
+	.wrap {
+		padding: 18px;
+	}
+
+	.card {
+		padding: 14px;
+		border-radius: 12px;
+		gap: 10px;
+		-webkit-border-radius: 12px;
+		-moz-border-radius: 12px;
+		-ms-border-radius: 12px;
+		-o-border-radius: 12px;
+	}
+
+	.spinner {
+		width: 64px;
+		height: 64px;
+	}
+
+	.spinner svg {
+		font-size: 30px;
+	}
+
+	.text {
+		font-size: 0.95rem;
+	}
+}
+
+@media (max-width: 420px) {
+	.wrap {
+		min-height: 30vh;
+		padding: 12px;
+	}
+
+	.card {
+		padding: 12px;
+		border-radius: 10px;
+		gap: 8px;
+	}
+
+	.spinner {
+		width: 56px;
+		height: 56px;
+	}
+
+	.spinner svg {
+		font-size: 26px;
+	}
+
+	.text {
+		font-size: 0.92rem;
+		color: var(--muted);
+	}
+
+	.card::before {
+		width: 110px;
+		height: 110px;
+		filter: blur(10px);
+		-webkit-filter: blur(10px);
+	}
+}
+
+@media (max-width: 360px) {
+	.spinner {
+		width: 48px;
+		height: 48px;
+	}
+
+	.spinner svg {
+		font-size: 22px;
+	}
+
+	.text {
+		font-size: 0.9rem;
+	}
+}
